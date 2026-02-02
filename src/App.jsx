@@ -65,7 +65,7 @@ function App() {
           {/* ✅ If YES clicked → show video */}
           {playVideo ? (
             <video width="100%" height="100%" autoPlay controls>
-              <source src="../videos/vid.mp4" type="video/mp4" />
+              <source src="preeti\videos\vid.mp4" type="video/mp4" />
               Your browser does not support video.
             </video>
           ) : (
@@ -87,7 +87,7 @@ function App() {
                 {["1", "2", "3", "5", "7", "8"].map((img, index) => (
                   <Carousel.Item key={index}>
                     <img
-                      src={`../images/${img}.jpg`}
+                      src={`preeti\images${img}.jpg`}
                       alt="slide"
                       style={{
                         width: "100%",
