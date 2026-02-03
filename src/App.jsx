@@ -1,46 +1,41 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import Carousel from "react-bootstrap/Carousel";
+import Confetti from "react-confetti";
+import { FaHeart } from "react-icons/fa";
 
 function App() {
-  // ✅ Video Play State
   const [playVideo, setPlayVideo] = useState(false);
-
-  // ✅ NO Button movement starts after first hover
   const [gameStarted, setGameStarted] = useState(false);
 
-  // ✅ Store NO button position
   const [noPos, setNoPos] = useState({
     top: "75%",
     left: "55%",
   });
 
-  // ✅ Function to move NO button randomly
+  // ✅ Music Reference
+  const musicRef = useRef(null);
+
+  // ✅ Move NO Button Randomly
   const moveNoButton = () => {
-    // ✅ Start game on first hover
     setGameStarted(true);
 
-    // Card size (fixed from your style)
     const cardWidth = 480;
     const cardHeight = 320;
 
-    // Button size approx
     const buttonWidth = 90;
     const buttonHeight = 45;
 
-    // ✅ Margin 3%
     const marginX = cardWidth * 0.03;
     const marginY = cardHeight * 0.03;
 
-    // ✅ Generate random safe coordinates
     let randomLeft =
       Math.random() * (cardWidth - buttonWidth - 2 * marginX) + marginX;
 
     let randomTop =
       Math.random() * (cardHeight - buttonHeight - 2 * marginY) + marginY;
 
-    // ✅ Prevent NO button from going near YES button (YES is on left side)
     if (randomLeft < cardWidth / 2) {
       randomLeft += cardWidth / 3;
     }
@@ -51,28 +46,81 @@ function App() {
     });
   };
 
+  // ✅ YES Click Handler
+  const handleYes = () => {
+    setPlayVideo(true);
+
+    // ✅ Play Romantic Music
+    if (musicRef.current) {
+      musicRef.current.play();
+    }
+  };
+
   return (
     <>
+      {/* ✅ Fireworks / Confetti Effect */}
+      {playVideo && <Confetti numberOfPieces={400} />}
+
+      {/* ✅ Romantic Music */}
+      <audio ref={musicRef} loop>
+        <source src="/music/love.mp3" type="audio/mp3" />
+      </audio>
+
+      {/* ✅ Heart Rain Animation */}
+      {playVideo && (
+        <div className="heart-rain">
+          {[...Array(40)].map((_, i) => (
+            <FaHeart
+              key={i}
+              className="heart"
+              style={{
+                left: `${Math.random() * 100}%`, // ✅ Random position
+                animationDuration: `${3 + Math.random() * 3}s`, // ✅ Different speed
+                fontSize: `${20 + Math.random() * 25}px`, // ✅ Different sizes
+              }}
+            />
+          ))}
+        </div>
+      )}
+
       <div className="d-flex justify-content-center align-items-center vh-100">
         <Card
           style={{
-            height: "20rem",
-            width: "30rem",
+            height: "35rem",
+            width: "55rem",
             position: "relative",
             overflow: "hidden",
+            borderRadius: "20px",
           }}
         >
-          {/* ✅ If YES clicked → show video */}
+          {/* ✅ Video Inside Card */}
           {playVideo ? (
-            <video width="100%" height="100%" autoPlay controls>
-              <source src="/videos/vid.mp4" type="video/mp4" />
-              Your browser does not support video.
-            </video>
+            <div style={{ width: "100%", height: "100%" }}>
+              {/* ✅ Custom Names */}
+              <h2
+                style={{
+                  position: "absolute",
+                  top: "10px",
+                  width: "100%",
+                  textAlign: "center",
+                  color: "pink",
+                  fontWeight: "bold",
+                  zIndex: 5,
+                }}
+              >
+                Preeti ❤️ Saurabh
+              </h2>
+
+              {/* ✅ Video */}
+              <video width="100%" height="100%" autoPlay controls>
+                <source src="/videos/vid.mp4" type="video/mp4" />
+              </video>
+            </div>
           ) : (
             <>
               {/* ✅ Carousel Background */}
               <Carousel
-                interval={3000}
+                interval={2500}
                 controls={false}
                 indicators={false}
                 style={{
@@ -91,7 +139,7 @@ function App() {
                       alt="slide"
                       style={{
                         width: "100%",
-                        height: "20rem",
+                        height: "100%",
                         objectFit: "cover",
                       }}
                     />
@@ -99,7 +147,7 @@ function App() {
                 ))}
               </Carousel>
 
-              {/* ✅ Card Content Overlay */}
+              {/* ✅ Overlay Content */}
               <Card.Body
                 style={{
                   position: "relative",
@@ -111,54 +159,45 @@ function App() {
                 }}
               >
                 <Card.Title
-                  className="pt-3 d-flex justify-content-center align-items-center"
                   style={{
-                    color: "red",
-                    fontWeight: 1000,
-                    fontSize: 35,
+                    color: "YELLOW",
+                    fontWeight: 900,
+                    fontSize: "2.3rem",
+                    marginTop: "20px",
                   }}
                 >
-                  Will You Marry MEE..??
+                  Hey..!! Preeti, Will You Marry Me? 💍
                 </Card.Title>
 
-                {/* ✅ Buttons Area */}
+                {/* ✅ Buttons */}
                 {!gameStarted ? (
-                  /* ✅ Initially both buttons appear normally */
                   <div className="pt-5 d-flex justify-content-center align-items-center">
-                    <Button
-                      variant="success"
-                      onClick={() => setPlayVideo(true)}
-                    >
-                      YES
+                    <Button variant="success" onClick={handleYes}>
+                      YES 💖
                     </Button>
 
                     <span className="p-3"></span>
 
-                    {/* ✅ First hover triggers game */}
-                    <Button
-                      variant="danger"
-                      onMouseEnter={moveNoButton}
-                    >
-                      NO
+                    <Button variant="danger" onMouseEnter={moveNoButton}>
+                      NO 😝
                     </Button>
                   </div>
                 ) : (
-                  /* ✅ After game starts */
                   <>
-                    {/* ✅ YES fixed at bottom-left */}
+                    {/* ✅ YES Fixed */}
                     <Button
                       variant="success"
-                      onClick={() => setPlayVideo(true)}
+                      onClick={handleYes}
                       style={{
                         position: "absolute",
                         bottom: "20px",
                         left: "30%",
                       }}
                     >
-                      YES
+                      YES 💖
                     </Button>
 
-                    {/* ✅ NO moving randomly */}
+                    {/* ✅ NO Moving */}
                     <Button
                       variant="danger"
                       onMouseEnter={moveNoButton}
@@ -166,9 +205,10 @@ function App() {
                         position: "absolute",
                         top: noPos.top,
                         left: noPos.left,
+                        transition: "all 0.3s ease-in-out",
                       }}
                     >
-                      NO
+                      NO 😝
                     </Button>
                   </>
                 )}
@@ -177,6 +217,49 @@ function App() {
           )}
         </Card>
       </div>
+
+      {/* ✅ Heart Rain CSS */}
+      <style>
+        {`
+          .heart-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+          }
+
+          .heart {
+            position: absolute;
+            top: -20px;
+            animation: fall linear infinite;
+            color: red;
+          }
+
+          .heart:nth-child(odd) {
+            left: 10%;
+            animation-duration: 4s;
+          }
+
+          .heart:nth-child(even) {
+            left: 90%;
+            animation-duration: 5s;
+          }
+
+          @keyframes fall {
+            from {
+              transform: translateY(0);
+              opacity: 1;
+            }
+            to {
+              transform: translateY(100vh);
+              opacity: 0;
+            }
+          }
+        `}
+      </style>
     </>
   );
 }
