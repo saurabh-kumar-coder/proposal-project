@@ -86,8 +86,8 @@ function App() {
       <div className="d-flex justify-content-center align-items-center vh-100">
         <Card
           style={{
-            height: "35rem",
-            width: "55rem",
+            height: "30rem",
+            width: "50rem",
             position: "relative",
             overflow: "hidden",
             borderRadius: "20px",
@@ -103,12 +103,12 @@ function App() {
                   top: "10px",
                   width: "100%",
                   textAlign: "center",
-                  color: "pink",
+                  color: "RED",
                   fontWeight: "bold",
                   zIndex: 5,
                 }}
               >
-                Preeti ❤️ Saurabh
+                ~~~ Preeti ❤️ Saurabh ~~~
               </h2>
 
               {/* ✅ Video */}
