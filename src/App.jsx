@@ -106,6 +106,11 @@ function App() {
                   color: "RED",
                   fontWeight: "bold",
                   zIndex: 5,
+                  textShadow: `
+                    2px 2px 8px black,
+                    0px 0px 15px pink,
+                    0px 0px 25px red
+                  `,
                 }}
               >
                 ~~~ Preeti ❤️ Saurabh ~~~
@@ -164,6 +169,11 @@ function App() {
                     fontWeight: 900,
                     fontSize: "2.3rem",
                     marginTop: "20px",
+                    textShadow: `
+                      2px 2px 8px black,
+                      0px 0px 15px pink,
+                      0px 0px 25px red
+                    `,
                   }}
                 >
                   Hey..!! Preeti, Will You Marry Me? 💍
@@ -178,7 +188,11 @@ function App() {
 
                     <span className="p-3"></span>
 
-                    <Button variant="danger" onMouseEnter={moveNoButton}>
+                    <Button
+                      variant="danger"
+                      onMouseEnter={moveNoButton}
+                      onClick={moveNoButton}
+                    >
                       NO 😝
                     </Button>
                   </div>
